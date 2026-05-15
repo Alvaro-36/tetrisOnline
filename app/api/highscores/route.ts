@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { getSupabaseClient } from '@/lib/supabase';
 
 type HighscoreRow = {
   id: string;
@@ -13,6 +13,8 @@ function getRequiredApiKey() {
 }
 
 async function loadLeaderboard() {
+  const supabase = getSupabaseClient();
+
   const { data, error } = await supabase
     .from('highscores')
     .select('id, name, score, created_at')
@@ -40,6 +42,8 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const supabase = getSupabaseClient();
+
     const requiredApiKey = getRequiredApiKey();
     const providedApiKey = request.headers.get('x-api-key');
 
